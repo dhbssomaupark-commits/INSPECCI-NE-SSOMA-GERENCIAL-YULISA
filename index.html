@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DHB SSOMA" />
+  <meta name="description" content="Sistema de Inspecciones Internas SSOMA - DHB Construcciones (Formato RM 050-2013-TR)" />
+  <title>DHB Construcciones | Inspecciones SSOMA RM 050</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Librerías para Exportar Imagen y PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            dhb: {
+              black: '#111827',
+              dark: '#090D16',
+              amber: '#F59E0B',
+              gold: '#EAB308',
+              light: '#FFFBEB',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F3F4F6;
+      color: #111827;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Estilos específicos para el lienzo de firma táctil */
+    .signature-pad {
+      touch-action: none;
+      cursor: crosshair;
+      background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+
+    /* Ocultar scrollbar horizontal en móviles manteniendo funcionalidad */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Estilos del Formato Oficial RM 050-2013-TR (Hoja A4) */
+    .rm050-sheet {
+      width: 794px; /* Ancho A4 estándar a 96 DPI */
+      min-height: 1123px;
+      background: #FFFFFF;
+      color: #000000;
+      font-family: 'Inter', Arial, sans-serif;
+      box-sizing: border-box;
+      padding: 28px 32px;
+      margin: 0 auto;
+    }
+
+    .rm050-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .rm050-table th,
+    .rm050-table td {
+      border: 1.5px solid #111827;
+      padding: 6px 8px;
+      font-size: 11px;
+      line-height: 1.35;
+      vertical-align: middle;
+      word-wrap: break-word;
+    }
+
+    .rm050-section-title {
+      background-color: #111827 !important;
+      color: #FFFFFF !important;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 8px !important;
+      border: 1.5px solid #111827;
+    }
+
+    .rm050-sub-header {
+      background-color: #F3F4F6 !important;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .rm050-accent-bar {
+      background-color: #F59E0B !important;
+      height: 4px;
+    }
+
+    /* Animaciones suaves */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #rm050-printable-area, #rm050-printable-area * { visibility: visible; }
+      #rm050-printable-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-10">
+
+  <!-- ===================================================================== -->
+  <!-- ENCABEZADO CORPORATIVO FIJO (DHB CONSTRUCCIONES)                      -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white border-b-2 border-dhb-amber shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Logo Vectorial DHB Construcciones -->
+      <div class="flex items-center gap-3">
+        <div class="flex-shrink-0" aria-label="DHB Construcciones Logo">
+          <svg width="138" height="44" viewBox="0 0 260 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Letras DHB -->
+            <text x="2" y="52" fill="#0B0F19" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="56" letter-spacing="-2">DHB</text>
+            <!-- Rombo Negro con Borde Amarillo/Dorado y Triángulo Derecho -->
+            <g transform="translate(152, 4)">
+              <!-- Borde izquierdo amarillo -->
+              <polygon points="28,2 2,28 28,54 33,49 12,28 33,7" fill="#F59E0B"/>
+              <!-- Rombo principal negro -->
+              <polygon points="35,4 11,28 35,52 53,34 45,28 53,22" fill="#111827"/>
+              <!-- Triángulo dorado derecho -->
+              <polygon points="56,14 46,28 56,42" fill="#F59E0B"/>
+              <!-- Detalle angular negro externo -->
+              <polygon points="59,11 63,28 59,45 57,43 60,28 57,13" fill="#111827"/>
+            </g>
+            <!-- Texto CONSTRUCCIONES -->
+            <text x="4" y="75" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="16.5" letter-spacing="4.2">CONSTRUCCIONES</text>
+          </svg>
+        </div>
+        <div class="hidden sm:block h-8 w-px bg-gray-200"></div>
+        <div class="hidden sm:block">
+          <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
+            RM 050-2013-TR
+          </span>
+          <p class="text-xs text-gray-500 font-medium mt-0.5">Gestión de Inspecciones SSOMA</p>
+        </div>
+      </div>
+
+      <!-- Botones de Acción Rápida en Header -->
+      <div class="flex items-center gap-2">
+        <button id="btn-install-app" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-dhb-black text-white hover:bg-gray-800 active:scale-95 transition shadow-sm border border-gray-800">
+          <svg class="w-4 h-4 text-dhb-amber" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          <span>Instalar App</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de Navegación por Pestañas -->
+    <nav class="bg-gray-50 border-t border-gray-200">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 flex gap-2 py-1.5">
+        <button id="tab-form" type="button" onclick="switchTab('form')"
+          class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition bg-dhb-amber text-dhb-black shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+          </svg>
+          <span id="tab-form-label">Nueva Inspección</span>
+        </button>
+
+        <button id="tab-history" type="button" onclick="switchTab('history')"
+          class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition text-gray-600 hover:bg-gray-200/70">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+          </svg>
+          <span>Historial Guardado</span>
+          <span id="history-badge" class="ml-0.5 px-2 py-0.5 text-xs font-extrabold rounded-full bg-dhb-black text-white">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENIDO PRINCIPAL                                                   -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- =================================================================== -->
+    <!-- VISTA 1: FORMULARIO DE INSPECCIÓN SSOMA                             -->
+    <!-- =================================================================== -->
+    <section id="view-form" class="space-y-5 animate-slide-up">
+
+      <!-- Banner de Estado / Edición -->
+      <div id="edit-mode-banner" class="hidden bg-amber-50 border-l-4 border-dhb-amber p-3.5 rounded-r-xl flex items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center gap-2.5">
+          <span class="p-1.5 bg-amber-200 text-amber-900 rounded-lg font-bold text-xs">EDICIÓN</span>
+          <p class="text-xs sm:text-sm font-semibold text-amber-950">
+            Editando inspección guardada: <span id="editing-code-label" class="font-extrabold underline"></span>
+          </p>
+        </div>
+        <button type="button" onclick="resetFormToNew()"
+          class="px-3 py-1.5 bg-white border border-amber-300 text-amber-900 rounded-lg text-xs font-bold hover:bg-amber-100">
+          + Crear Nueva
+        </button>
+      </div>
+
+      <!-- TARJETA 1: DATOS GENERALES (RM 050-2013-TR) -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="bg-dhb-black px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-dhb-amber"></span>
+            <h2 class="text-white font-bold text-sm sm:text-base tracking-wide uppercase">
+              1. Datos Generales de la Inspección (RM 050)
+            </h2>
+          </div>
+          <span class="text-[11px] font-semibold text-amber-400 bg-gray-800 px-2.5 py-0.5 rounded-full">REG-SSOMA-001</span>
+        </div>
+
+        <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Empresa -->
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+              Empresa / Razón Social
+            </label>
+            <input type="text" id="field-empresa" value="DHB CONSTRUCCIONES"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-gray-50 font-bold text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-dhb-amber focus:bg-white transition" />
+          </div>
+
+          <!-- Nombre del Inspector -->
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+              Nombre del Inspector SSOMA <span class="text-red-500">*</span>
+            </label>
+            <input type="text" id="field-inspector" value="YULISA PERALTA ROMERO"
+              placeholder="Nombre completo del inspector"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white font-semibold text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-dhb-amber transition" />
+          </div>
+
+          <!-- Obra / Proyecto (Lugar a Inspeccionar) -->
+          <div class="md:col-span-2">
+            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+              Obra / Proyecto (Lugar a Inspeccionar) <span class="text-red-500">*</span>
+            </label>
+            <div class="relative">
+              <select id="field-proyecto" onchange="handleProjectChange()"
+                class="w-full appearance-none px-3.5 py-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900 text-sm focus:outline-none focus:border-dhb-amber focus:ring-2 focus:ring-amber-200 transition pr-10">
+                <option value="PROYECTO VILLARAN (V&V)">PROYECTO VILLARAN (V&V)</option>
+                <option value="PROYECTO GERMANIA (V&V)">PROYECTO GERMANIA (V&V)</option>
+                <option value="PROYECTO BOSQO (COSAPI INMOBILIARIA)">PROYECTO BOSQO (COSAPI INMOBILIARIA)</option>
+                <option value="PROYECTO MIDGO (COSAPI)">PROYECTO MIDGO (COSAPI)</option>
+                <option value="PROYECTO LUUP (CONSSOLIDA)">PROYECTO LUUP (CONSSOLIDA)</option>
+                <option value="PROYECTO EIMI (HV)">PROYECTO EIMI (HV)</option>
+                <option value="PROYECTO THE WAVE (TALE)">PROYECTO THE WAVE (TALE)</option>
+                <option value="PROYECTO SANTO TORIBIO (TALE)">PROYECTO SANTO TORIBIO (TALE)</option>
+                <option value="PROYECTO UNITY PARK (IMAGINA)">PROYECTO UNITY PARK (IMAGINA)</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-700">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lugar de Inspección -->
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+              Lugar de Inspección <span class="text-red-500">*</span>
+            </label>
+            <input type="text" id="field-lugar" placeholder="Ej: Sótano 2, Torre A, Zona de Acero..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-dhb-amber transition" />
+          </div>
+
+          <!-- Frente -->
+          <div>
+            <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+              Frente de Trabajo <span class="text-red-500">*</span>
+            </label>
+            <input type="text" id="field-frente" placeholder="Ej: Frente 1, Encofrado Vertical, Losa..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-dhb-amber transition" />
+          </div>
+
+          <!-- Fecha, Hora y Tipo de Inspección -->
+          <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                Fecha
+              </label>
+              <input type="date" id="field-fecha"
+                class="w-full px-3 py-2.5 rounded-xl border border-gray-300 bg-white font-semibold text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-dhb-amber" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                Hora
+              </label>
+              <div class="flex gap-1.5">
+                <input type="time" id="field-hora"
+                  class="w-full px-3 py-2.5 rounded-xl border border-gray-300 bg-white font-semibold text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-dhb-amber" />
+                <button type="button" onclick="setCurrentTime()" title="Actualizar a hora actual"
+                  class="px-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 border border-gray-300 text-gray-700 text-xs font-bold">
+                  Ahora
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
+                Tipo Inspección (RM 050)
+              </label>
+              <select id="field-tipo"
+                class="w-full px-3 py-2.5 rounded-xl border border-gray-300 bg-white font-semibold text-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-dhb-amber">
+                <option value="PLANEADA">PLANEADA</option>
+                <option value="NO PLANEADA">NO PLANEADA</option>
+                <option value="RUTINARIA">RUTINARIA</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TARJETA 2: HALLAZGOS / OBSERVACIONES (ILIMITADOS) -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-3 rounded-2xl border border-gray-200 shadow-sm">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-dhb-amber"></span>
+            <h2 class="text-dhb-black font-extrabold text-sm sm:text-base uppercase tracking-wide">
+              2. Observaciones y Evidencia Fotográfica
+            </h2>
+            <span id="items-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
+              1 ítem
+            </span>
+          </div>
+          <span class="text-xs text-gray-500 font-medium">Agrega todos los ítems que necesites</span>
+        </div>
+
+        <!-- Contenedor dinámico de Hallazgos -->
+        <div id="observations-container" class="space-y-4"></div>
+
+        <!-- Botón Grande para Agregar Más Observaciones Libremente -->
+        <button type="button" onclick="addObservation()"
+          class="w-full py-3.5 px-4 rounded-2xl border-2 border-dashed border-dhb-amber bg-amber-50/70 hover:bg-amber-100/80 text-dhb-black font-extrabold text-sm flex items-center justify-center gap-2 transition active:scale-[0.99] shadow-sm">
+          <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+          </svg>
+          <span>+ AGREGAR OTRA OBSERVACIÓN / HALLAZGO</span>
+        </button>
+      </div>
+
+      <!-- TARJETA 3: FIRMAS DIGITALES (ÚNICAMENTE LAS 2 SOLICITADAS) -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="bg-dhb-black px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-dhb-amber"></span>
+            <h2 class="text-white font-bold text-sm sm:text-base tracking-wide uppercase">
+              3. Firmas de Conformidad (RM 050)
+            </h2>
+          </div>
+          <span class="text-[11px] text-gray-300">Firme con el dedo o lápiz táctil</span>
+        </div>
+
+        <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- FIRMA 1: DEL QUE HACE LA INSPECCIÓN -->
+          <div class="border-2 border-gray-200 rounded-2xl p-3.5 bg-gray-50/50 flex flex-col">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-dhb-black bg-amber-100 px-2.5 py-1 rounded-lg border border-amber-300">
+                1. Firma del Inspector
+              </span>
+              <button type="button" onclick="clearSignature('inspector')"
+                class="text-xs font-bold text-red-600 hover:text-red-800 px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 transition">
+                Limpiar firma
+              </button>
+            </div>
+
+            <div class="relative w-full h-40 bg-white border border-gray-300 rounded-xl overflow-hidden shadow-inner">
+              <canvas id="canvas-sig-inspector" class="signature-pad w-full h-full block"></canvas>
+              <span id="placeholder-sig-inspector" class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs text-gray-400 font-medium">
+                Dibuje aquí la firma del Inspector
+              </span>
+            </div>
+
+            <div class="mt-2.5">
+              <label class="block text-[11px] font-bold text-gray-500 uppercase">Nombre del Inspector:</label>
+              <input type="text" id="sig-name-inspector" value="YULISA PERALTA ROMERO"
+                class="w-full mt-0.5 px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-xs font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-dhb-amber" />
+            </div>
+          </div>
+
+          <!-- FIRMA 2: DEL RESPONSABLE DEL LEVANTAMIENTO -->
+          <div class="border-2 border-gray-200 rounded-2xl p-3.5 bg-gray-50/50 flex flex-col">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-dhb-black bg-gray-200 px-2.5 py-1 rounded-lg">
+                2. Firma Responsable Levantamiento
+              </span>
+              <button type="button" onclick="clearSignature('responsable')"
+                class="text-xs font-bold text-red-600 hover:text-red-800 px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 transition">
+                Limpiar firma
+              </button>
+            </div>
+
+            <div class="relative w-full h-40 bg-white border border-gray-300 rounded-xl overflow-hidden shadow-inner">
+              <canvas id="canvas-sig-responsable" class="signature-pad w-full h-full block"></canvas>
+              <span id="placeholder-sig-responsable" class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs text-gray-400 font-medium">
+                Dibuje aquí la firma del Responsable
+              </span>
+            </div>
+
+            <div class="mt-2.5">
+              <label class="block text-[11px] font-bold text-gray-500 uppercase">Nombre del Responsable del Levantamiento:</label>
+              <input type="text" id="sig-name-responsable" placeholder="Nombre y cargo del responsable..."
+                class="w-full mt-0.5 px-3 py-1.5 rounded-lg border border-gray-300 bg-white text-xs font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-dhb-amber" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTONES PRINCIPALES DE GUARDADO Y EXPORTACIÓN -->
+      <div class="bg-white p-4 rounded-2xl shadow-md border border-gray-200 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" onclick="saveInspection()"
+            class="w-full py-3.5 px-5 rounded-xl bg-dhb-black hover:bg-gray-800 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition active:scale-[0.99]">
+            <svg class="w-5 h-5 text-dhb-amber" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+            </svg>
+            <span>GUARDAR INSPECCIÓN</span>
+          </button>
+
+          <button type="button" onclick="openRM050Preview()"
+            class="w-full py-3.5 px-5 rounded-xl bg-dhb-amber hover:bg-amber-400 text-dhb-black font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition active:scale-[0.99]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <span>VER FORMATO RM 050 / DESCARGAR</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button type="button" onclick="quickExport('pdf')"
+            class="py-2.5 px-3 rounded-xl border-2 border-red-600 bg-red-50 hover:bg-red-100 text-red-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <span>Descargar PDF</span>
+          </button>
+
+          <button type="button" onclick="quickExport('image')"
+            class="py-2.5 px-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            <span>Descargar Foto (PNG)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VISTA 2: HISTORIAL DE INSPECCIONES GUARDADAS                        -->
+    <!-- =================================================================== -->
+    <section id="view-history" class="hidden space-y-4 animate-slide-up">
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-dhb-black">Historial de Inspecciones SSOMA</h2>
+            <p class="text-xs text-gray-500">Todas las inspecciones se guardan en tu dispositivo de forma ilimitada.</p>
+          </div>
+          <button type="button" onclick="resetFormToNew(); switchTab('form');"
+            class="px-3.5 py-2 rounded-xl bg-dhb-amber text-dhb-black font-extrabold text-xs sm:text-sm hover:bg-amber-400 transition shadow-sm">
+            + Nueva Inspección
+          </button>
+        </div>
+
+        <!-- Filtros de Búsqueda -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <input type="text" id="filter-search" oninput="renderHistoryList()"
+            placeholder="Buscar por lugar, frente, responsable..."
+            class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-dhb-amber" />
+
+          <select id="filter-project" onchange="renderHistoryList()"
+            class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-dhb-amber">
+            <option value="">Todas las Obras / Proyectos</option>
+            <option value="PROYECTO VILLARAN (V&V)">PROYECTO VILLARAN (V&V)</option>
+            <option value="PROYECTO GERMANIA (V&V)">PROYECTO GERMANIA (V&V)</option>
+            <option value="PROYECTO BOSQO (COSAPI INMOBILIARIA)">PROYECTO BOSQO (COSAPI INMOBILIARIA)</option>
+            <option value="PROYECTO MIDGO (COSAPI)">PROYECTO MIDGO (COSAPI)</option>
+            <option value="PROYECTO LUUP (CONSSOLIDA)">PROYECTO LUUP (CONSSOLIDA)</option>
+            <option value="PROYECTO EIMI (HV)">PROYECTO EIMI (HV)</option>
+            <option value="PROYECTO THE WAVE (TALE)">PROYECTO THE WAVE (TALE)</option>
+            <option value="PROYECTO SANTO TORIBIO (TALE)">PROYECTO SANTO TORIBIO (TALE)</option>
+            <option value="PROYECTO UNITY PARK (IMAGINA)">PROYECTO UNITY PARK (IMAGINA)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Lista de Inspecciones Guardadas -->
+      <div id="history-list-container" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL VISTA PREVIA OFICIAL FORMATO RM 050-2013-TR Y DESCARGAS         -->
+  <!-- ===================================================================== -->
+  <div id="modal-rm050" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex flex-col">
+    <!-- Barra Superior del Modal -->
+    <div class="bg-dhb-black text-white px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-gray-700">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-dhb-amber text-dhb-black font-extrabold text-xs">RM 050-2013-TR</span>
+        <h3 class="font-bold text-sm sm:text-base">Vista Previa del Registro Oficial</h3>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="exportDocument('pdf')"
+          class="px-3 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <span>PDF</span>
+        </button>
+
+        <button type="button" onclick="exportDocument('image')"
+          class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span>Foto (PNG)</span>
+        </button>
+
+        <button type="button" onclick="closeRM050Preview()"
+          class="p-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white transition" title="Cerrar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Área Desplazable de la Hoja A4 RM 050 -->
+    <div class="flex-1 overflow-auto p-3 sm:p-6 bg-gray-700/90">
+      <div class="min-w-[794px] mx-auto shadow-2xl rounded-sm overflow-hidden">
+        <div id="rm050-printable-area" class="rm050-sheet">
+          <!-- El contenido oficial RM 050 se renderiza dinámicamente aquí -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL INSTRUCCIONES DE INSTALACIÓN EN CELULAR (PWA)                   -->
+  <!-- ===================================================================== -->
+  <div id="modal-install" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-gray-200 space-y-4 animate-slide-up">
+      <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-dhb-amber"></span>
+          <h3 class="font-extrabold text-base text-dhb-black">Instalar App en tu Celular</h3>
+        </div>
+        <button type="button" onclick="document.getElementById('modal-install').classList.add('hidden')"
+          class="p-1.5 rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-gray-600">
+        Instala <strong>DHB SSOMA</strong> como aplicación directa en la pantalla de inicio de tu celular para usarla en obra sin límites:
+      </p>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div class="p-3 rounded-xl bg-gray-50 border border-gray-200">
+          <p class="font-extrabold text-dhb-black mb-1">En Android (Chrome):</p>
+          <ol class="list-decimal list-inside text-gray-700 space-y-1">
+            <li>Toca el menú de <strong>3 puntos (⋮)</strong> arriba a la derecha.</li>
+            <li>Selecciona <strong>"Instalar aplicación"</strong> o <strong>"Agregar a la pantalla principal"</strong>.</li>
+            <li>Confirma tocando <strong>Instalar</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200">
+          <p class="font-extrabold text-dhb-black mb-1">En iPhone / iPad (Safari):</p>
+          <ol class="list-decimal list-inside text-gray-700 space-y-1">
+            <li>Toca el botón <strong>Compartir</strong> (cuadro con flecha hacia arriba) abajo.</li>
+            <li>Desliza y selecciona <strong>"Agregar a inicio"</strong>.</li>
+            <li>Toca <strong>Agregar</strong> arriba a la derecha.</li>
+          </ol>
+        </div>
+      </div>
+
+      <button type="button" onclick="document.getElementById('modal-install').classList.add('hidden')"
+        class="w-full py-2.5 rounded-xl bg-dhb-black text-white font-bold text-sm">
+        Entendido
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- NOTIFICACIÓN TOAST FLOTANTE Y OVERLAY DE CARGA                        -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-full max-w-sm px-4"></div>
+
+  <div id="loading-overlay" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex flex-col items-center justify-center text-white p-4">
+    <div class="w-12 h-12 border-4 border-dhb-amber border-t-transparent rounded-full animate-spin mb-3"></div>
+    <p id="loading-text" class="font-bold text-sm sm:text-base text-center">Generando documento oficial RM 050...</p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA JAVASCRIPT DE LA APLICACIÓN                                    -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. CONFIGURACIÓN PWA DINÁMICA (MANIFEST + ICONO + SERVICE WORKER)
+    // =========================================================================
+    (function setupPWA() {
+      // Generar icono SVG en Data URI para el manifest y Apple Touch Icon
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="110" fill="#111827"/>
+        <polygon points="256,85 110,231 256,377 285,348 168,231 285,114" fill="#F59E0B"/>
+        <polygon points="295,100 164,231 295,362 392,265 348,231 392,197" fill="#FFFFFF"/>
+        <polygon points="405,155 352,231 405,307" fill="#F59E0B"/>
+        <text x="256" y="455" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="900" font-size="68" letter-spacing="4">DHB</text>
+      </svg>`;
+      const iconUrl = 'data:image/svg+xml;base64,' + btoa(iconSvg);
+
+      // Apple touch icon
+      const appleLink = document.createElement('link');
+      appleLink.rel = 'apple-touch-icon';
+      appleLink.href = iconUrl;
+      document.head.appendChild(appleLink);
+
+      // Manifest dinámico
+      const manifest = {
+        name: 'DHB Construcciones - Inspecciones SSOMA RM 050',
+        short_name: 'DHB SSOMA',
+        description: 'Registro de Inspecciones Internas de Seguridad y Salud en el Trabajo RM 050-2013-TR',
+        start_url: location.href,
+        display: 'standalone',
+        background_color: '#FFFFFF',
+        theme_color: '#111827',
+        orientation: 'portrait-primary',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
+
+      // Service Worker mínimo en memoria para permitir instalación en Chrome/Android
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        const swCode = `
+          self.addEventListener('install', (e) => self.skipWaiting());
+          self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+          self.addEventListener('fetch', (e) => {});
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    })();
+
+    // Manejo del evento nativo de instalación PWA
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    document.getElementById('btn-install-app').addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          showToast('¡Aplicación instalada correctamente!', 'success');
+        }
+        deferredPrompt = null;
+      } else {
+        document.getElementById('modal-install').classList.remove('hidden');
+      }
+    });
+
+    // =========================================================================
+    // 2. ESTADO GLOBAL DE LA APLICACIÓN
+    // =========================================================================
+    const STORAGE_KEY = 'dhb_ssoma_inspections_v1';
+    let currentInspectionId = null;
+    let observations = [];
+    let signaturePads = {};
+
+    // =========================================================================
+    // 3. INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      setDefaultDateTime();
+      initSignaturePads();
+      resetFormToNew(false);
+      updateHistoryBadge();
+    });
+
+    function setDefaultDateTime() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      document.getElementById('field-fecha').value = `${yyyy}-${mm}-${dd}`;
+      setCurrentTime();
+    }
+
+    function setCurrentTime() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('field-hora').value = `${hh}:${min}`;
+    }
+
+    // =========================================================================
+    // 4. NAVEGACIÓN ENTRE PESTAÑAS
+    // =========================================================================
+    function switchTab(tab) {
+      const viewForm = document.getElementById('view-form');
+      const viewHistory = document.getElementById('view-history');
+      const btnForm = document.getElementById('tab-form');
+      const btnHistory = document.getElementById('tab-history');
+
+      if (tab === 'form') {
+        viewForm.classList.remove('hidden');
+        viewHistory.classList.add('hidden');
+        btnForm.className = 'flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition bg-dhb-amber text-dhb-black shadow-sm';
+        btnHistory.className = 'flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition text-gray-600 hover:bg-gray-200/70';
+        resizeAllSignaturePads();
+      } else {
+        viewForm.classList.add('hidden');
+        viewHistory.classList.remove('hidden');
+        btnHistory.className = 'flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition bg-dhb-amber text-dhb-black shadow-sm';
+        btnForm.className = 'flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-bold transition text-gray-600 hover:bg-gray-200/70';
+        renderHistoryList();
+      }
+    }
+
+    // =========================================================================
+    // 5. GESTIÓN DE OBSERVACIONES / HALLAZGOS (ILIMITADOS)
+    // =========================================================================
+    function createEmptyObservation() {
+      return {
+        id: 'obs_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+        descripcion: '',
+        accionCorrectiva: '',
+        responsable: '',
+        plazo: 'Inmediato (24 horas)',
+        estado: 'PENDIENTE',
+        fotos: [] // Array de DataURLs comprimidos
+      };
+    }
+
+    function addObservation(data = null) {
+      const item = data || createEmptyObservation();
+      // Si ya hay un responsable en el primer ítem o en la firma, sugerirlo por comodidad
+      if (!data && observations.length > 0 && observations[0].responsable) {
+        item.responsable = observations[0].responsable;
+      }
+      observations.push(item);
+      renderObservations();
+      if (!data) {
+        showToast(`Observación #${observations.length} agregada`, 'info');
+      }
+    }
+
+    function removeObservation(index) {
+      if (observations.length <= 1) {
+        showToast('Debe haber al menos 1 observación en el registro.', 'warning');
+        return;
+      }
+      observations.splice(index, 1);
+      renderObservations();
+      showToast('Observación eliminada', 'info');
+    }
+
+    function updateObservationField(index, field, value) {
+      if (!observations[index]) return;
+      observations[index][field] = value;
+
+      // Sincronizar automáticamente el nombre del Responsable del Levantamiento con la Firma 2 si está vacía
+      if (field === 'responsable' && index === 0) {
+        const sigRespInput = document.getElementById('sig-name-responsable');
+        if (!sigRespInput.dataset.manualEdit) {
+          sigRespInput.value = value;
+        }
+      }
+    }
+
+    function renderObservations() {
+      const container = document.getElementById('observations-container');
+      const badge = document.getElementById('items-count-badge');
+      badge.textContent = `${observations.length} ${observations.length === 1 ? 'ítem' : 'ítems'}`;
+
+      container.innerHTML = observations.map((obs, idx) => `
+        <div class="bg-white rounded-2xl shadow-sm border-2 border-gray-200 overflow-hidden transition hover:border-amber-300">
+          <!-- Cabecera del Hallazgo -->
+          <div class="bg-gray-900 text-white px-4 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-dhb-amber text-dhb-black font-black text-xs flex items-center justify-center">
+                ${idx + 1}
+              </span>
+              <span class="font-bold text-xs sm:text-sm uppercase tracking-wide">
+                Registro / Hallazgo #${idx + 1}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <select onchange="updateObservationField(${idx}, 'estado', this.value)"
+                class="px-2.5 py-1 rounded-lg text-xs font-extrabold border-0 focus:ring-2 focus:ring-dhb-amber ${
+                  obs.estado === 'LEVANTADO' ? 'bg-emerald-500 text-white' :
+                  obs.estado === 'EN PROCESO' ? 'bg-amber-400 text-black' :
+                  'bg-red-500 text-white'
+                }">
+                <option value="PENDIENTE" ${obs.estado === 'PENDIENTE' ? 'selected' : ''}>PENDIENTE</option>
+                <option value="EN PROCESO" ${obs.estado === 'EN PROCESO' ? 'selected' : ''}>EN PROCESO</option>
+                <option value="LEVANTADO" ${obs.estado === 'LEVANTADO' ? 'selected' : ''}>LEVANTADO</option>
+              </select>
+
+              ${observations.length > 1 ? `
+                <button type="button" onclick="removeObservation(${idx})" title="Eliminar observación"
+                  class="p-1.5 rounded-lg bg-gray-800 hover:bg-red-600 text-gray-300 hover:text-white transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                  </svg>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Cuerpo del Hallazgo -->
+          <div class="p-4 space-y-3.5">
+            <!-- Descripción de la Observación -->
+            <div>
+              <label class="block text-xs font-extrabold text-gray-700 uppercase tracking-wider mb-1">
+                Descripción de la Observación <span class="text-red-500">*</span>
+              </label>
+              <textarea rows="2" oninput="updateObservationField(${idx}, 'descripcion', this.value)"
+                placeholder="Describa la condición o acto subestándar detectado en campo..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-dhb-amber">${escapeHtml(obs.descripcion)}</textarea>
+            </div>
+
+            <!-- Acción Correctiva -->
+            <div>
+              <label class="block text-xs font-extrabold text-gray-700 uppercase tracking-wider mb-1">
+                Acción Correctiva <span class="text-red-500">*</span>
+              </label>
+              <textarea rows="2" oninput="updateObservationField(${idx}, 'accionCorrectiva', this.value)"
+                placeholder="Indique la medida correctiva inmediata o preventiva a ejecutar..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-dhb-amber">${escapeHtml(obs.accionCorrectiva)}</textarea>
+            </div>
+
+            <!-- Responsable del Levantamiento y Plazo -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-extrabold text-gray-700 uppercase tracking-wider mb-1">
+                  Responsable del Levantamiento <span class="text-red-500">*</span>
+                </label>
+                <input type="text" value="${escapeHtml(obs.responsable)}"
+                  oninput="updateObservationField(${idx}, 'responsable', this.value)"
+                  placeholder="Nombre del Ing. de Campo / Capataz / Residente"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-gray-900 focus:outline-none focus:ring-2 focus:ring-dhb-amber" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-gray-700 uppercase tracking-wider mb-1">
+                  Plazo de Levantamiento <span class="text-red-500">*</span>
+                </label>
+                <div class="flex gap-1.5">
+                  <input type="text" id="plazo-input-${idx}" value="${escapeHtml(obs.plazo)}"
+                    oninput="updateObservationField(${idx}, 'plazo', this.value)"
+                    placeholder="Ej: Inmediato, 24 horas, o fecha..."
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm font-semibold text-gray-900 focus:outline-none focus:ring-2 focus:ring-dhb-amber" />
+                  <input type="date" onchange="if(this.value){ const f = this.value.split('-').reverse().join('/'); updateObservationField(${idx}, 'plazo', f); document.getElementById('plazo-input-${idx}').value = f; }"
+                    title="Elegir fecha calendario"
+                    class="w-11 px-2 rounded-xl border border-gray-300 bg-gray-50 text-xs cursor-pointer" />
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-1.5">
+                  <button type="button" onclick="setQuickPlazo(${idx}, 'Inmediato')"
+                    class="px-2 py-0.5 rounded-md bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-bold">Inmediato</button>
+                  <button type="button" onclick="setQuickPlazo(${idx}, '24 horas')"
+                    class="px-2 py-0.5 rounded-md bg-gray-100 hover:bg-gray-200 text-gray-800 text-[11px] font-bold">24 horas</button>
+                  <button type="button" onclick="setQuickPlazo(${idx}, '48 horas')"
+                    class="px-2 py-0.5 rounded-md bg-gray-100 hover:bg-gray-200 text-gray-800 text-[11px] font-bold">48 horas</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Evidencia Fotográfica (Cámara del Celular + Galería) -->
+            <div class="pt-1 border-t border-gray-100">
+              <label class="block text-xs font-extrabold text-gray-700 uppercase tracking-wider mb-2">
+                Evidencia Fotográfica (Cámara o Galería)
+              </label>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <!-- Botón Tomar Foto con Cámara del Celular -->
+                <label class="cursor-pointer flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-dhb-black hover:bg-gray-800 text-white font-bold text-xs sm:text-sm shadow-sm active:scale-95 transition">
+                  <svg class="w-5 h-5 text-dhb-amber flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                  <span>Tomar Foto</span>
+                  <input type="file" accept="image/*" capture="environment" class="hidden"
+                    onchange="handlePhotoUpload(${idx}, this.files); this.value='';" />
+                </label>
+
+                <!-- Botón Subir desde Galería -->
+                <label class="cursor-pointer flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-dhb-black border border-amber-300 font-bold text-xs sm:text-sm shadow-sm active:scale-95 transition">
+                  <svg class="w-5 h-5 text-amber-700 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                  <span>Galería</span>
+                  <input type="file" accept="image/*" multiple class="hidden"
+                    onchange="handlePhotoUpload(${idx}, this.files); this.value='';" />
+                </label>
+              </div>
+
+              <!-- Previsualización de Fotos Adjuntas -->
+              ${obs.fotos.length > 0 ? `
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-3">
+                  ${obs.fotos.map((fotoUrl, fIdx) => `
+                    <div class="relative group rounded-xl overflow-hidden border border-gray-300 bg-gray-100 aspect-video shadow-xs">
+                      <img src="${fotoUrl}" alt="Evidencia ${idx + 1}-${fIdx + 1}" class="w-full h-full object-cover" />
+                      <button type="button" onclick="removePhoto(${idx}, ${fIdx})"
+                        class="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-red-600/90 hover:bg-red-700 text-white flex items-center justify-center shadow-md"
+                        title="Quitar foto">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                      </button>
+                      <span class="absolute bottom-1 left-1.5 px-1.5 py-0.5 rounded bg-black/70 text-white text-[10px] font-bold">
+                        Foto ${fIdx + 1}
+                      </span>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : `
+                <p class="text-[11px] text-gray-400 italic mt-2">Sin fotos adjuntas aún en este hallazgo.</p>
+              `}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setQuickPlazo(idx, text) {
+      updateObservationField(idx, 'plazo', text);
+      const input = document.getElementById(`plazo-input-${idx}`);
+      if (input) input.value = text;
+    }
+
+    // Compresión automática de imágenes para que se guarden rápido y sin saturar la memoria del celular
+    async function handlePhotoUpload(obsIndex, fileList) {
+      if (!fileList || fileList.length === 0) return;
+      showToast('Procesando fotografía...', 'info');
+
+      for (const file of Array.from(fileList)) {
+        try {
+          const compressedDataUrl = await compressImageFile(file, 960, 0.78);
+          observations[obsIndex].fotos.push(compressedDataUrl);
+        } catch (err) {
+          console.error('Error al procesar imagen:', err);
+          showToast('No se pudo cargar una de las imágenes', 'error');
+        }
+      }
+      renderObservations();
+      showToast('Evidencia fotográfica agregada', 'success');
+    }
+
+    function compressImageFile(file, maxWidth = 960, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function removePhoto(obsIndex, photoIndex) {
+      observations[obsIndex].fotos.splice(photoIndex, 1);
+      renderObservations();
+    }
+
+    function handleProjectChange() {
+      // Actualización visual ligera al cambiar obra
+    }
+
+    // =========================================================================
+    // 6. PANELES DE FIRMA DIGITAL TÁCTIL (SOLO 2 FIRMAS)
+    // =========================================================================
+    function initSignaturePads() {
+      setupSinglePad('inspector', 'canvas-sig-inspector', 'placeholder-sig-inspector');
+      setupSinglePad('responsable', 'canvas-sig-responsable', 'placeholder-sig-responsable');
+
+      // Detectar edición manual del nombre del responsable en firma
+      document.getElementById('sig-name-responsable').addEventListener('input', function () {
+        this.dataset.manualEdit = 'true';
+      });
+
+      // Sincronizar nombre del inspector
+      document.getElementById('field-inspector').addEventListener('input', function () {
+        document.getElementById('sig-name-inspector').value = this.value;
+      });
+
+      window.addEventListener('resize', resizeAllSignaturePads);
+    }
+
+    function setupSinglePad(key, canvasId, placeholderId) {
+      const canvas = document.getElementById(canvasId);
+      const placeholder = document.getElementById(placeholderId);
+      const ctx = canvas.getContext('2d');
+
+      const padState = {
+        canvas,
+        ctx,
+        placeholder,
+        drawing: false,
+        hasSignature: false,
+        dataUrl: null
+      };
+
+      function setCanvasSize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const prevData = padState.hasSignature ? canvas.toDataURL() : null;
+        canvas.width = rect.width * 2;
+        canvas.height = rect.height * 2;
+        ctx.scale(2, 2);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = '#0B0F19';
+
+        if (prevData) {
+          const img = new Image();
+          img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+          img.src = prevData;
+        }
+      }
+
+      function getCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function startDraw(e) {
+        e.preventDefault();
+        padState.drawing = true;
+        padState.hasSignature = true;
+        placeholder.classList.add('hidden');
+        const pos = getCoords(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      }
+
+      function moveDraw(e) {
+        if (!padState.drawing) return;
+        e.preventDefault();
+        const pos = getCoords(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      }
+
+      function endDraw() {
+        if (!padState.drawing) return;
+        padState.drawing = false;
+        padState.dataUrl = canvas.toDataURL('image/png');
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      canvas.addEventListener('touchend', endDraw);
+
+      padState.resize = setCanvasSize;
+      signaturePads[key] = padState;
+      setCanvasSize();
+    }
+
+    function resizeAllSignaturePads() {
+      Object.values(signaturePads).forEach(pad => pad.resize && pad.resize());
+    }
+
+    function clearSignature(key) {
+      const pad = signaturePads[key];
+      if (!pad) return;
+      const rect = pad.canvas.parentElement.getBoundingClientRect();
+      pad.ctx.clearRect(0, 0, rect.width, rect.height);
+      pad.hasSignature = false;
+      pad.dataUrl = null;
+      pad.placeholder.classList.remove('hidden');
+    }
+
+    function loadSignatureImage(key, dataUrl) {
+      clearSignature(key);
+      if (!dataUrl) return;
+      const pad = signaturePads[key];
+      const rect = pad.canvas.parentElement.getBoundingClientRect();
+      const img = new Image();
+      img.onload = () => {
+        pad.ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        pad.hasSignature = true;
+        pad.dataUrl = dataUrl;
+        pad.placeholder.classList.add('hidden');
+      };
+      img.src = dataUrl;
+    }
+
+    // =========================================================================
+    // 7. RECOPILACIÓN DE DATOS, GUARDADO EN LOCALSTORAGE E HISTORIAL
+    // =========================================================================
+    function collectCurrentFormData() {
+      const code = currentInspectionId || generateInspectionCode();
+      return {
+        id: code,
+        updatedAt: new Date().toISOString(),
+        empresa: document.getElementById('field-empresa').value.trim() || 'DHB CONSTRUCCIONES',
+        inspector: document.getElementById('field-inspector').value.trim() || 'YULISA PERALTA ROMERO',
+        proyecto: document.getElementById('field-proyecto').value,
+        lugar: document.getElementById('field-lugar').value.trim(),
+        frente: document.getElementById('field-frente').value.trim(),
+        fecha: document.getElementById('field-fecha').value,
+        hora: document.getElementById('field-hora').value,
+        tipo: document.getElementById('field-tipo').value,
+        observaciones: JSON.parse(JSON.stringify(observations)),
+        firmaInspectorNombre: document.getElementById('sig-name-inspector').value.trim() || 'YULISA PERALTA ROMERO',
+        firmaInspectorImg: signaturePads.inspector?.hasSignature ? signaturePads.inspector.canvas.toDataURL('image/png') : null,
+        firmaResponsableNombre: document.getElementById('sig-name-responsable').value.trim(),
+        firmaResponsableImg: signaturePads.responsable?.hasSignature ? signaturePads.responsable.canvas.toDataURL('image/png') : null
+      };
+    }
+
+    function generateInspectionCode() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const rand = Math.floor(100 + Math.random() * 900);
+      return `INSP-${y}${m}${d}-${rand}`;
+    }
+
+    function getSavedInspections() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveInspection() {
+      const data = collectCurrentFormData();
+      if (!data.lugar) {
+        showToast('Por favor ingresa el Lugar de Inspección.', 'warning');
+        document.getElementById('field-lugar').focus();
+        return null;
+      }
+
+      const list = getSavedInspections();
+      const existingIdx = list.findIndex(item => item.id === data.id);
+
+      if (existingIdx >= 0) {
+        list[existingIdx] = data;
+      } else {
+        list.unshift(data);
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        currentInspectionId = data.id;
+        updateEditBanner(data.id);
+        updateHistoryBadge();
+        showToast(`Inspección ${data.id} guardada correctamente`, 'success');
+        return data;
+      } catch (e) {
+        showToast('Memoria llena: intenta reducir la cantidad de fotos por reporte.', 'error');
+        return null;
+      }
+    }
+
+    function updateEditBanner(code) {
+      const banner = document.getElementById('edit-mode-banner');
+      const label = document.getElementById('editing-code-label');
+      const tabLabel = document.getElementById('tab-form-label');
+      if (code) {
+        banner.classList.remove('hidden');
+        label.textContent = code;
+        tabLabel.textContent = 'Editando Inspección';
+      } else {
+        banner.classList.add('hidden');
+        tabLabel.textContent = 'Nueva Inspección';
+      }
+    }
+
+    function resetFormToNew(notify = true) {
+      currentInspectionId = null;
+      updateEditBanner(null);
+      document.getElementById('field-empresa').value = 'DHB CONSTRUCCIONES';
+      document.getElementById('field-inspector').value = 'YULISA PERALTA ROMERO';
+      document.getElementById('field-lugar').value = '';
+      document.getElementById('field-frente').value = '';
+      document.getElementById('field-tipo').value = 'PLANEADA';
+      setDefaultDateTime();
+
+      observations = [createEmptyObservation()];
+      renderObservations();
+
+      document.getElementById('sig-name-inspector').value = 'YULISA PERALTA ROMERO';
+      const sigResp = document.getElementById('sig-name-responsable');
+      sigResp.value = '';
+      delete sigResp.dataset.manualEdit;
+      clearSignature('inspector');
+      clearSignature('responsable');
+
+      if (notify) {
+        showToast('Formulario listo para una nueva inspección libre', 'info');
+      }
+    }
+
+    function loadInspectionToForm(id) {
+      const list = getSavedInspections();
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+
+      currentInspectionId = item.id;
+      updateEditBanner(item.id);
+
+      document.getElementById('field-empresa').value = item.empresa || 'DHB CONSTRUCCIONES';
+      document.getElementById('field-inspector').value = item.inspector || 'YULISA PERALTA ROMERO';
+      document.getElementById('field-proyecto').value = item.proyecto;
+      document.getElementById('field-lugar').value = item.lugar || '';
+      document.getElementById('field-frente').value = item.frente || '';
+      document.getElementById('field-fecha').value = item.fecha || '';
+      document.getElementById('field-hora').value = item.hora || '';
+      document.getElementById('field-tipo').value = item.tipo || 'PLANEADA';
+
+      observations = item.observaciones && item.observaciones.length > 0
+        ? JSON.parse(JSON.stringify(item.observaciones))
+        : [createEmptyObservation()];
+      renderObservations();
+
+      switchTab('form');
+
+      setTimeout(() => {
+        resizeAllSignaturePads();
+        document.getElementById('sig-name-inspector').value = item.firmaInspectorNombre || 'YULISA PERALTA ROMERO';
+        document.getElementById('sig-name-responsable').value = item.firmaResponsableNombre || '';
+        loadSignatureImage('inspector', item.firmaInspectorImg);
+        loadSignatureImage('responsable', item.firmaResponsableImg);
+      }, 60);
+
+      showToast(`Inspección ${item.id} cargada para edición`, 'info');
+    }
+
+    function deleteSavedInspection(id) {
+      const list = getSavedInspections().filter(x => x.id !== id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      if (currentInspectionId === id) {
+        resetFormToNew(false);
+      }
+      updateHistoryBadge();
+      renderHistoryList();
+      showToast('Registro eliminado del historial', 'info');
+    }
+
+    function updateHistoryBadge() {
+      const count = getSavedInspections().length;
+      document.getElementById('history-badge').textContent = count;
+    }
+
+    function renderHistoryList() {
+      const container = document.getElementById('history-list-container');
+      const searchText = (document.getElementById('filter-search').value || '').toLowerCase();
+      const filterProj = document.getElementById('filter-project').value;
+
+      let list = getSavedInspections();
+      if (filterProj) {
+        list = list.filter(item => item.proyecto === filterProj);
+      }
+      if (searchText) {
+        list = list.filter(item =>
+          (item.proyecto || '').toLowerCase().includes(searchText) ||
+          (item.lugar || '').toLowerCase().includes(searchText) ||
+          (item.frente || '').toLowerCase().includes(searchText) ||
+          (item.id || '').toLowerCase().includes(searchText) ||
+          (item.observaciones || []).some(o =>
+            (o.descripcion || '').toLowerCase().includes(searchText) ||
+            (o.responsable || '').toLowerCase().includes(searchText)
+          )
+        );
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-gray-200 p-8 text-center space-y-2">
+            <p class="font-bold text-gray-700 text-sm">No se encontraron inspecciones guardadas.</p>
+            <p class="text-xs text-gray-500">Crea una nueva inspección y presiona "Guardar Inspección" para verla aquí.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const totalObs = (item.observaciones || []).length;
+        const levantados = (item.observaciones || []).filter(o => o.estado === 'LEVANTADO').length;
+        const fechaFormat = item.fecha ? item.fecha.split('-').reverse().join('/') : '-';
+
+        return `
+          <div class="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm hover:border-amber-400 transition space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-md bg-dhb-black text-dhb-amber font-extrabold text-[11px]">${item.id}</span>
+                  <span class="text-xs font-bold text-gray-500">${fechaFormat} • ${item.hora || ''}</span>
+                </div>
+                <h3 class="font-extrabold text-sm sm:text-base text-dhb-black mt-1">${escapeHtml(item.proyecto)}</h3>
+                <p class="text-xs text-gray-600 font-medium">
+                  <strong>Lugar:</strong> ${escapeHtml(item.lugar || '-')} | <strong>Frente:</strong> ${escapeHtml(item.frente || '-')}
+                </p>
+              </div>
+
+              <div class="text-right">
+                <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-extrabold ${
+                  levantados === totalObs ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'
+                }">
+                  ${levantados}/${totalObs} Levantados
+                </span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-gray-100">
+              <button type="button" onclick="openRM050PreviewById('${item.id}')"
+                class="py-2 px-2.5 rounded-xl bg-dhb-amber hover:bg-amber-400 text-dhb-black font-bold text-xs flex items-center justify-center gap-1">
+                <span>Ver RM 050</span>
+              </button>
+
+              <button type="button" onclick="exportSavedItem('${item.id}', 'pdf')"
+                class="py-2 px-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold text-xs flex items-center justify-center gap-1">
+                <span>PDF</span>
+              </button>
+
+              <button type="button" onclick="loadInspectionToForm('${item.id}')"
+                class="py-2 px-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs flex items-center justify-center gap-1">
+                <span>Editar</span>
+              </button>
+
+              <button type="button" onclick="deleteSavedInspection('${item.id}')"
+                class="py-2 px-2.5 rounded-xl bg-white hover:bg-red-50 text-red-600 border border-gray-200 font-bold text-xs flex items-center justify-center gap-1">
+                <span>Eliminar</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. RENDERIZADO DEL FORMATO OFICIAL RM 050-2013-TR
+    // =========================================================================
+    let activePreviewData = null;
+
+    function openRM050Preview() {
+      const data = collectCurrentFormData();
+      activePreviewData = data;
+      renderRM050Sheet(data);
+      document.getElementById('modal-rm050').classList.remove('hidden');
+    }
+
+    function openRM050PreviewById(id) {
+      const item = getSavedInspections().find(x => x.id === id);
+      if (!item) return;
+      activePreviewData = item;
+      renderRM050Sheet(item);
+      document.getElementById('modal-rm050').classList.remove('hidden');
+    }
+
+    function closeRM050Preview() {
+      document.getElementById('modal-rm050').classList.add('hidden');
+    }
+
+    function renderRM050Sheet(data) {
+      const sheet = document.getElementById('rm050-printable-area');
+      const fechaFmt = data.fecha ? data.fecha.split('-').reverse().join('/') : '____/____/202__';
+
+      const rowsHtml = (data.observaciones || []).map((obs, idx) => {
+        const fotosHtml = (obs.fotos && obs.fotos.length > 0)
+          ? `<div style="display:flex; flex-wrap:wrap; gap:4px; justify-content:center;">
+              ${obs.fotos.map(src => `
+                <img src="${src}" style="width:118px; height:88px; object-fit:cover; border:1px solid #9CA3AF; border-radius:3px;" />
+              `).join('')}
+            </div>`
+          : `<span style="color:#6B7280; font-size:10px; font-style:italic;">Sin evidencia adjunta</span>`;
+
+        const estadoColor = obs.estado === 'LEVANTADO' ? '#065F46' : (obs.estado === 'EN PROCESO' ? '#92400E' : '#991B1B');
+        const estadoBg = obs.estado === 'LEVANTADO' ? '#D1FAE5' : (obs.estado === 'EN PROCESO' ? '#FEF3C7' : '#FEE2E2');
+
+        return `
+          <tr>
+            <td style="text-align:center; font-weight:800;">${idx + 1}</td>
+            <td style="vertical-align:top;">
+              <div style="font-weight:600; color:#111827;">${escapeHtml(obs.descripcion || 'Sin descripción registrada')}</div>
+            </td>
+            <td style="text-align:center; padding:5px;">
+              ${fotosHtml}
+            </td>
+            <td style="vertical-align:top;">
+              <div>${escapeHtml(obs.accionCorrectiva || 'Sin acción registrada')}</div>
+            </td>
+            <td style="text-align:center; font-weight:700;">
+              ${escapeHtml(obs.responsable || '-')}
+            </td>
+            <td style="text-align:center;">
+              <div style="font-weight:700;">${escapeHtml(obs.plazo || '-')}</div>
+              <div style="margin-top:4px; display:inline-block; padding:2px 6px; border-radius:4px; font-size:9px; font-weight:800; color:${estadoColor}; background:${estadoBg}; border:1px solid ${estadoColor};">
+                ${escapeHtml(obs.estado || 'PENDIENTE')}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      sheet.innerHTML = `
+        <!-- ENCABEZADO OFICIAL RM 050-2013-TR -->
+        <table class="rm050-table" style="margin-bottom:0;">
+          <tr>
+            <td style="width:24%; text-align:center; padding:8px;">
+              <svg width="142" height="45" viewBox="0 0 260 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <text x="2" y="52" fill="#0B0F19" font-family="Arial Black, sans-serif" font-weight="900" font-size="56" letter-spacing="-2">DHB</text>
+                <g transform="translate(152, 4)">
+                  <polygon points="28,2 2,28 28,54 33,49 12,28 33,7" fill="#F59E0B"/>
+                  <polygon points="35,4 11,28 35,52 53,34 45,28 53,22" fill="#111827"/>
+                  <polygon points="56,14 46,28 56,42" fill="#F59E0B"/>
+                  <polygon points="59,11 63,28 59,45 57,43 60,28 57,13" fill="#111827"/>
+                </g>
+                <text x="4" y="75" fill="#6B7280" font-family="Arial, sans-serif" font-weight="600" font-size="16.5" letter-spacing="4.2">CONSTRUCCIONES</text>
+              </svg>
+            </td>
+            <td style="width:52%; text-align:center; padding:8px;">
+              <div style="font-size:10px; font-weight:700; color:#4B5563; letter-spacing:0.05em;">SISTEMA DE GESTIÓN DE SEGURIDAD Y SALUD EN EL TRABAJO</div>
+              <div style="font-size:13px; font-weight:900; color:#111827; margin-top:3px; line-height:1.25;">
+                REGISTRO DE INSPECCIONES INTERNAS DE SEGURIDAD Y SALUD EN EL TRABAJO
+              </div>
+              <div style="font-size:9.5px; font-weight:700; color:#B45309; margin-top:3px;">
+                FORMATO REFERENCIAL RM N° 050-2013-TR
+              </div>
+            </td>
+            <td style="width:24%; padding:0; vertical-align:top;">
+              <table style="width:100%; border-collapse:collapse;">
+                <tr>
+                  <td style="border:none; border-bottom:1px solid #111827; font-size:10px; padding:4px 6px;"><strong>CÓDIGO:</strong> REG-SSOMA-001</td>
+                </tr>
+                <tr>
+                  <td style="border:none; border-bottom:1px solid #111827; font-size:10px; padding:4px 6px;"><strong>VERSIÓN:</strong> 01</td>
+                </tr>
+                <tr>
+                  <td style="border:none; border-bottom:1px solid #111827; font-size:10px; padding:4px 6px;"><strong>N° REGISTRO:</strong> ${escapeHtml(data.id)}</td>
+                </tr>
+                <tr>
+                  <td style="border:none; font-size:10px; padding:4px 6px;"><strong>FECHA:</strong> ${fechaFmt}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+
+        <div class="rm050-accent-bar"></div>
+
+        <!-- SECCIÓN I: DATOS DEL EMPLEADOR Y DE LA OBRA -->
+        <table class="rm050-table" style="margin-top:8px;">
+          <tr>
+            <td colspan="4" class="rm050-section-title">I. DATOS DEL EMPLEADOR Y LUGAR DE INSPECCIÓN</td>
+          </tr>
+          <tr>
+            <td class="rm050-sub-header" style="width:22%;">RAZÓN SOCIAL:</td>
+            <td style="width:38%; font-weight:800;">${escapeHtml(data.empresa)}</td>
+            <td class="rm050-sub-header" style="width:18%;">TIPO INSPECCIÓN:</td>
+            <td style="width:22%; font-weight:800;">${escapeHtml(data.tipo)}</td>
+          </tr>
+          <tr>
+            <td class="rm050-sub-header">OBRA / PROYECTO:</td>
+            <td colspan="3" style="font-weight:800; font-size:11.5px; color:#111827;">${escapeHtml(data.proyecto)}</td>
+          </tr>
+          <tr>
+            <td class="rm050-sub-header">LUGAR DE INSPECCIÓN:</td>
+            <td style="font-weight:600;">${escapeHtml(data.lugar || '-')}</td>
+            <td class="rm050-sub-header">FRENTE:</td>
+            <td style="font-weight:600;">${escapeHtml(data.frente || '-')}</td>
+          </tr>
+          <tr>
+            <td class="rm050-sub-header">INSPECTOR SSOMA:</td>
+            <td style="font-weight:800;">${escapeHtml(data.inspector)}</td>
+            <td class="rm050-sub-header">FECHA Y HORA:</td>
+            <td style="font-weight:700;">${fechaFmt} - ${escapeHtml(data.hora || '--:--')} hrs</td>
+          </tr>
+        </table>
+
+        <!-- SECCIÓN II: RESULTADOS DE LA INSPECCIÓN Y EVIDENCIA FOTOGRÁFICA -->
+        <table class="rm050-table" style="margin-top:10px;">
+          <thead>
+            <tr>
+              <td colspan="6" class="rm050-section-title">II. DESCRIPCIÓN DE OBSERVACIONES, EVIDENCIA FOTOGRÁFICA Y MEDIDAS CORRECTIVAS</td>
+            </tr>
+            <tr class="rm050-sub-header" style="text-align:center;">
+              <th style="width:5%;">N°</th>
+              <th style="width:24%;">DESCRIPCIÓN DE LA OBSERVACIÓN</th>
+              <th style="width:23%;">EVIDENCIA FOTOGRÁFICA</th>
+              <th style="width:22%;">ACCIÓN CORRECTIVA</th>
+              <th style="width:14%;">RESPONSABLE LEVANTAMIENTO</th>
+              <th style="width:12%;">PLAZO / ESTADO</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+
+        <!-- SECCIÓN III: FIRMAS DE CONFORMIDAD (ÚNICAMENTE LAS 2 SOLICITADAS) -->
+        <table class="rm050-table" style="margin-top:14px; page-break-inside:avoid;">
+          <tr>
+            <td colspan="2" class="rm050-section-title">III. FIRMAS DE CONFORMIDAD</td>
+          </tr>
+          <tr>
+            <td style="width:50%; text-align:center; padding:10px 14px; vertical-align:bottom;">
+              <div style="height:82px; display:flex; align-items:center; justify-content:center;">
+                ${data.firmaInspectorImg
+                  ? `<img src="${data.firmaInspectorImg}" style="max-height:78px; max-width:220px; object-fit:contain;" />`
+                  : `<span style="color:#9CA3AF; font-size:10px;">(Sin firma digital)</span>`
+                }
+              </div>
+              <div style="border-top:1.5px solid #111827; padding-top:5px; margin-top:4px;">
+                <div style="font-weight:800; font-size:11px; color:#111827;">${escapeHtml(data.firmaInspectorNombre || data.inspector)}</div>
+                <div style="font-weight:700; font-size:10px; color:#4B5563; margin-top:1px;">FIRMA DEL QUE HACE LA INSPECCIÓN</div>
+              </div>
+            </td>
+
+            <td style="width:50%; text-align:center; padding:10px 14px; vertical-align:bottom;">
+              <div style="height:82px; display:flex; align-items:center; justify-content:center;">
+                ${data.firmaResponsableImg
+                  ? `<img src="${data.firmaResponsableImg}" style="max-height:78px; max-width:220px; object-fit:contain;" />`
+                  : `<span style="color:#9CA3AF; font-size:10px;">(Sin firma digital)</span>`
+                }
+              </div>
+              <div style="border-top:1.5px solid #111827; padding-top:5px; margin-top:4px;">
+                <div style="font-weight:800; font-size:11px; color:#111827;">${escapeHtml(data.firmaResponsableNombre || '______________________________')}</div>
+                <div style="font-weight:700; font-size:10px; color:#4B5563; margin-top:1px;">FIRMA DEL RESPONSABLE DEL LEVANTAMIENTO</div>
+              </div>
+            </td>
+          </tr>
+        </table>
+
+        <div style="margin-top:8px; text-align:right; font-size:9px; color:#6B7280;">
+          DHB Construcciones S.A.C. • Documento generado digitalmente conforme a la RM 050-2013-TR
+        </div>
+      </div>
+    </div>
+  `;
+    }
+
+    // =========================================================================
+    // 9. EXPORTACIÓN A PDF Y FOTO (PNG) COMPATIBLE CON MÓVILES Y PC
+    // =========================================================================
+    async function quickExport(type) {
+      const data = collectCurrentFormData();
+      activePreviewData = data;
+      renderRM050Sheet(data);
+      const modal = document.getElementById('modal-rm050');
+      modal.classList.remove('hidden');
+      await new Promise(r => setTimeout(r, 150));
+      await exportDocument(type);
+    }
+
+    async function exportSavedItem(id, type) {
+      const item = getSavedInspections().find(x => x.id === id);
+      if (!item) return;
+      activePreviewData = item;
+      renderRM050Sheet(item);
+      document.getElementById('modal-rm050').classList.remove('hidden');
+      await new Promise(r => setTimeout(r, 150));
+      await exportDocument(type);
+    }
+
+    async function exportDocument(type) {
+      const overlay = document.getElementById('loading-overlay');
+      const loadingText = document.getElementById('loading-text');
+      overlay.classList.remove('hidden');
+      loadingText.textContent = type === 'pdf'
+        ? 'Generando archivo PDF formato RM 050...'
+        : 'Generando imagen PNG de alta calidad...';
+
+      try {
+        await new Promise(r => setTimeout(r, 100));
+        const element = document.getElementById('rm050-printable-area');
+
+        const canvas = await html2canvas(element, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#FFFFFF',
+          logging: false
+        });
+
+        const data = activePreviewData || collectCurrentFormData();
+        const safeProject = (data.proyecto || 'OBRA').replace(/[^a-zA-Z0-9]/g, '_').replace(/_+/g, '_');
+        const safeDate = data.fecha || 'FECHA';
+        const baseFilename = `Inspeccion_SSOMA_${safeProject}_${safeDate}`;
+
+        if (type === 'image') {
+          const imgDataUrl = canvas.toDataURL('image/png');
+          triggerFileDownload(imgDataUrl, `${baseFilename}.png`);
+          showToast('Imagen descargada (lista para enviar por WhatsApp)', 'success');
+        } else {
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF('p', 'mm', 'a4');
+          const pdfWidth = pdf.internal.pageSize.getWidth();
+          const pdfHeight = pdf.internal.pageSize.getHeight();
+
+          const imgWidth = pdfWidth;
+          const imgHeight = (canvas.height * imgWidth) / canvas.width;
+          const imgData = canvas.toDataURL('image/jpeg', 0.94);
+
+          let heightLeft = imgHeight;
+          let position = 0;
+
+          pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+          heightLeft -= pdfHeight;
+
+          while (heightLeft > 2) {
+            position = heightLeft - imgHeight;
+            pdf.addPage();
+            pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+            heightLeft -= pdfHeight;
+          }
+
+          pdf.save(`${baseFilename}.pdf`);
+          showToast('PDF RM 050 descargado correctamente', 'success');
+        }
+      } catch (err) {
+        console.error('Error exportando documento:', err);
+        showToast('Ocurrió un error al generar el archivo. Intenta nuevamente.', 'error');
+      } finally {
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function triggerFileDownload(dataUrl, filename) {
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // =========================================================================
+    // 10. UTILIDADES UI (TOASTS Y SEGURIDAD HTML)
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success' ? 'bg-emerald-700 text-white' :
+                      type === 'warning' ? 'bg-amber-500 text-dhb-black' :
+                      type === 'error' ? 'bg-red-700 text-white' :
+                      'bg-dhb-black text-white';
+
+      toast.className = `${bgClass} px-4 py-2.5 rounded-xl shadow-lg font-bold text-xs sm:text-sm text-center animate-slide-up border border-white/15`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
